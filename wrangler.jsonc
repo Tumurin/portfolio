@@ -8,9 +8,9 @@
   "assets": { "directory": "./dist" },
   "observability": { "enabled": true },
   // 正式網域；workers_dev 保留 portfolio.kuanminzhao.workers.dev
+  // www.tumurin.com 由 workers/www-redirect 的 portfolio-www-redirect 負責。
   "routes": [
-    { "pattern": "tumurin.com", "custom_domain": true },
-    { "pattern": "www.tumurin.com", "custom_domain": true }
+    { "pattern": "tumurin.com", "custom_domain": true }
   ],
   "workers_dev": true
 }
