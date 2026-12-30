@@ -42,10 +42,10 @@ const isActive = (href: string) =>
   不能只靠「先寫的排前面」這種順序去保證疊放順序。
 */}
 <header class="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur">
-  <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-    <a href="/" class="text-sm font-bold tracking-tight text-foreground sm:text-base">
-    昱感網頁設計
-    <span class="text-accent">.</span>
+  <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 max-[360px]:px-1 sm:px-6">
+    <a href="/" class="flex items-center whitespace-nowrap max-[360px]:text-xs text-sm font-bold tracking-tight text-foreground sm:text-base">
+      <img src="/favicon.svg" alt="" width="28" height="28" class="mr-1 size-6 shrink-0 max-[360px]:size-5 sm:mr-2 sm:size-7" />
+      <span>昱感網頁設計 <span class="text-accent">.</span></span>
     </a>
     <nav class="flex items-center gap-1 sm:gap-2">
       {/*
