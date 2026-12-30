@@ -1,0 +1,16 @@
+// 靜態站（Astro build → dist）。Workers Builds 推上 main 時也讀這份設定。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-10-06",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" },
+  "observability": { "enabled": true },
+  // 正式網域；workers_dev 保留 portfolio.kuanminzhao.workers.dev
+  "routes": [
+    { "pattern": "tumurin.com", "custom_domain": true },
+    { "pattern": "www.tumurin.com", "custom_domain": true }
+  ],
+  "workers_dev": true
+}
