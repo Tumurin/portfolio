@@ -14,6 +14,16 @@ coverImage: /images/portfolio/wanchang-gas.webp
 
 電話一響，門市電腦就顯示客戶姓名、上次叫貨的時間和備註，每個地址放了哪些鋼瓶也列在旁邊。門市人員一眼就能掌握客戶狀況，確認後直接開單。網路斷線時，照樣能記錄來電，也查得到存在電腦裡的客戶資料。
 
+<figure class="mx-auto w-full max-w-[976px] text-center">
+  <img class="w-full" loading="lazy" src="/images/portfolio/gas-desktop-caller.webp" alt="來電顯示列出示範林先生的上次叫貨時間與配送備註，以及示範路和虛構巷兩個地址的鋼瓶規格與日期" />
+  <figcaption>示範資料：來電客戶的上次叫貨時間、備註，以及每個地址的鋼瓶。</figcaption>
+</figure>
+
+<figure class="mx-auto w-full max-w-[976px] text-center">
+  <img class="w-full" loading="lazy" src="/images/portfolio/gas-desktop-orders.webp" alt="訂單管理以不同顏色標示配送中、待配送、已送達及已完成訂單，右側顯示示範黃太太的訂單主檔與明細" />
+  <figcaption>示範資料：當天訂單依狀態用不同顏色標示。</figcaption>
+</figure>
+
 ## 即時的手機派單
 
 訂單建立後會出現在師傅的手機上，由師傅自己接單。每張單列出地址、瓦斯規格和數量，點一下就能導航。
