@@ -1,6 +1,6 @@
 ---
 title: 博愛青商｜雙語組織官網
-description: 以中英文整理分會介紹、公益計畫、活動消息與相簿，並提供加入及合作的入口。
+description: 重建博愛青商雙語官網，整理分會介紹、公益計畫、活動消息與相簿，並提供加入及合作的入口。
 date: 2026-12-15
 order: 3
 tags: [組織官網, 雙語網站]
@@ -14,8 +14,8 @@ coverImage: /images/portfolio/jci-boai.webp
 
 分會沿革、歷任會長和締盟紀錄各有固定頁面。訪客想看最近在做什麼，可以到活動消息依類別篩選，也能從活動相簿回看照片。網站把散在不同年份與來源的資料接起來，讓第一次認識分會的人也能順著導覽找到想看的內容。
 
-<figure>
-  <img src="/images/portfolio/boai-news.webp" alt="博愛青商手機版活動消息，顯示活動分類" />
+<figure class="mx-auto w-full max-w-[360px] text-center">
+  <img class="w-full" src="/images/portfolio/boai-news.webp" alt="博愛青商手機版活動消息，顯示活動分類" />
   <figcaption>活動消息可以按社區服務、國際交流、會務等類別瀏覽。</figcaption>
 </figure>
 
@@ -23,8 +23,8 @@ coverImage: /images/portfolio/jci-boai.webp
 
 網站提供中英文切換，英文訪客可以直接查閱分會介紹、活動內容和國際交流紀錄。交流頁將國外姊妹會、國內兄弟會與友好會分開整理，列出締盟日期和分會，查找資料時不必翻遍舊消息。
 
-<figure>
-  <img src="/images/portfolio/boai-en.webp" alt="博愛青商手機版英文國際交流頁，上方可切換中文" />
+<figure class="mx-auto w-full max-w-[360px] text-center">
+  <img class="w-full" src="/images/portfolio/boai-en.webp" alt="博愛青商手機版英文國際交流頁，上方可切換中文" />
   <figcaption>海外會友可以從英文版查閱交流紀錄，也能切回中文版。</figcaption>
 </figure>
 

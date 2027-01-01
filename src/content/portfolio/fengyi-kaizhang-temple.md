@@ -20,8 +20,8 @@ coverImage: /images/portfolio/fengyi-kaizhang-temple.webp
 
 參拜資訊把從龍邊入廟、向天公與殿內神明上香、從虎邊離開的順序列成步驟，另外整理擲筊與抽籤的做法。準備前往時，可以用手機查閱廟址並開啟地圖導航。
 
-<figure>
-  <img src="/images/portfolio/temple-visit.webp" alt="手機版參拜步驟與擲筊說明" />
+<figure class="mx-auto w-full max-w-[360px] text-center">
+  <img class="w-full" src="/images/portfolio/temple-visit.webp" alt="手機版參拜步驟與擲筊說明" />
   <figcaption>參拜順序和擲筊說明分段呈現，第一次來也能按步驟查閱。</figcaption>
 </figure>
 
@@ -29,7 +29,7 @@ coverImage: /images/portfolio/fengyi-kaizhang-temple.webp
 
 文物導覽把潘麗水門神、古匾和無字碑各自寫成可單獨閱讀的介紹，讓現場看到一件文物時可以直接找到背景。周邊頁另整理附近景點，方便接著安排鳳山行程。
 
-<figure>
-  <img src="/images/portfolio/temple-art.webp" alt="廟宇官網手機版文物導覽的潘麗水門神照片" />
+<figure class="mx-auto w-full max-w-[360px] text-center">
+  <img class="w-full" src="/images/portfolio/temple-art.webp" alt="廟宇官網手機版文物導覽的潘麗水門神照片" />
   <figcaption>文物導覽用照片搭配短文，讓訪客辨認正門的潘麗水門神。</figcaption>
 </figure>
