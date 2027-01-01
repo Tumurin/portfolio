@@ -14,10 +14,16 @@ coverImage: /images/portfolio/wanchang-gas.webp
 
 有來電時，門市畫面可依電話號碼帶出已有的客戶資料，建立訂單後，訂單會出現在配送師傅手機的待接清單，由師傅自己接單、回報送達，門市再接續記錄量秤與結帳。四端以同一套資料銜接，讓訂單有一條從來電到結帳的紀錄。門市連線中斷時，仍可記下來電並帶出已在本機留存的客戶資料。
 
-<figure class="mx-auto w-full max-w-[360px] text-center">
-  <img class="w-full" src="/images/portfolio/gas-service.webp" alt="萬昌瓦斯官網的配送範圍與訂氣按鈕" />
-  <figcaption>住戶可以先確認配送區域，再用手機直接撥打訂氣專線。</figcaption>
-</figure>
+<div class="mx-auto grid max-w-[672px] grid-cols-1 items-start justify-items-center gap-x-8 gap-y-4 sm:grid-cols-2">
+  <figure class="m-0 w-full max-w-[360px] text-center">
+    <img class="w-full" src="/images/portfolio/gas-android-orders.webp" alt="師傅派單 App 訂單清單，顯示配送中與待配送的示範訂單及鋼瓶數量" />
+    <figcaption>示範資料：待配送與配送中的訂單集中在同一份清單。</figcaption>
+  </figure>
+  <figure class="m-0 w-full max-w-[360px] text-center">
+    <img class="w-full" src="/images/portfolio/gas-android-delivery.webp" alt="派單 App 的配送中訂單，兩個鋼瓶各有掃描現場舊瓶與記欠瓶按鈕" />
+    <figcaption>示範資料：送達時逐瓶掃描舊瓶，沒有舊瓶可回收就記欠瓶。</figcaption>
+  </figure>
+</div>
 
 ## 鋼瓶建檔從拍照開始
 
