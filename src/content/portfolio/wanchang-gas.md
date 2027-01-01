@@ -12,7 +12,7 @@ coverImage: /images/portfolio/wanchang-gas.webp
 
 ## 從一通電話走到結帳
 
-有來電時，門市畫面可依電話號碼帶出已有的客戶資料，接著建立訂單、派給配送人員。師傅從手機接單、回報送達，門市接續記錄量秤與結帳。四端以同一套資料銜接，讓訂單有一條從來電到結帳的紀錄。門市連線中斷時，仍可記下來電並帶出已在本機留存的客戶資料。
+有來電時，門市畫面可依電話號碼帶出已有的客戶資料，建立訂單後，訂單會出現在配送師傅手機的待接清單，由師傅自己接單、回報送達，門市再接續記錄量秤與結帳。四端以同一套資料銜接，讓訂單有一條從來電到結帳的紀錄。門市連線中斷時，仍可記下來電並帶出已在本機留存的客戶資料。
 
 <figure class="mx-auto w-full max-w-[360px] text-center">
   <img class="w-full" src="/images/portfolio/gas-service.webp" alt="萬昌瓦斯官網的配送範圍與訂氣按鈕" />
@@ -21,7 +21,7 @@ coverImage: /images/portfolio/wanchang-gas.webp
 
 ## 鋼瓶建檔從拍照開始
 
-鋼瓶建檔時，師傅可以拍攝瓶身鐵牌，由手機辨識文字，作為填寫資料的起點。拍照流程加入對焦與重拍，讓使用者可以在影像不清楚時重新取景。舊系統的營運資料也完成移轉，保留原有編號和時間，方便接續查閱舊紀錄。
+鋼瓶建檔時，師傅可以拍攝瓶身鐵牌，由手機辨識文字，作為填寫資料的起點。拍照流程加入對焦與重拍，讓使用者可以在影像不清楚時重新取景。舊系統的營運資料已搬進測試環境，保留原有編號和時間，方便接續查閱舊紀錄。
 
 ## 店家可以自行維護氣價和公告
 
@@ -29,5 +29,5 @@ coverImage: /images/portfolio/wanchang-gas.webp
 
 <figure class="mx-auto w-full max-w-[360px] text-center">
   <img class="w-full" src="/images/portfolio/gas-announcements.webp" alt="萬昌瓦斯官網的瓦斯安全小提醒公告" />
-  <figcaption>店家發布的瓦斯安全宣導會顯示在官網公告區。</figcaption>
+  <figcaption>店家在後台發布公告後，會顯示在官網的公告區。</figcaption>
 </figure>

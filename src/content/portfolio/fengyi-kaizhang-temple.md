@@ -21,8 +21,8 @@ coverImage: /images/portfolio/fengyi-kaizhang-temple.webp
 參拜資訊把從龍邊入廟、向天公與殿內神明上香、從虎邊離開的順序列成步驟，另外整理擲筊與抽籤的做法。準備前往時，可以用手機查閱廟址並開啟地圖導航。
 
 <figure class="mx-auto w-full max-w-[360px] text-center">
-  <img class="w-full" src="/images/portfolio/temple-visit.webp" alt="手機版參拜步驟與擲筊說明" />
-  <figcaption>參拜順序和擲筊說明分段呈現，第一次來也能按步驟查閱。</figcaption>
+  <img class="w-full" src="/images/portfolio/temple-visit.webp" alt="手機版參拜資訊列出的五個參拜步驟" />
+  <figcaption>第一次到廟裡參拜，可以依照網站列出的五個步驟進行。</figcaption>
 </figure>
 
 ## 看過一件文物，再決定下一站
