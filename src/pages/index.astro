@@ -4,6 +4,7 @@
 // 版面骨架深度參考 pluszero.tw，細節記在筆記庫的架構文件裡。
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSky from '../components/HeroSky.astro';
 import Cloud from '../components/Cloud.astro';
 import Card from '../components/Card.astro';
 
@@ -76,42 +77,42 @@ const steps = [
 ---
 
 <BaseLayout title="昱感網頁美學 — 軟體工程師">
-  {/*
-    英雄圖：兩張蝸牛提供的剪紙插畫疊在同一個位置，靠 dark:hidden／dark:block
-    切換顯示哪一張——淺色模式看日景、深色模式看夜景，不用 JS 判斷，純 CSS。
-    原圖左上角燒進去的「CITY OF LIGHT」英文標題已經用 Pillow 蓋掉了，
-    現在的標題文字是下面那塊獨立的面板，不是圖片的一部分。
-  */}
-  <section class="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border shadow-sm sm:aspect-[16/9]">
-    <img
-      src="/images/hero-day.webp"
-      alt="剪紙風格的台北城市插畫，彩虹跨過台北101"
-      class="absolute inset-0 h-full w-full object-cover object-left dark:hidden"
-    />
-    <img
-      src="/images/hero-night.webp"
-      alt="剪紙風格的台北城市夜景插畫，滿月高掛台北101上方"
-      class="absolute inset-0 hidden h-full w-full object-cover object-left dark:block"
-    />
+  <section class="hero relative aspect-[4/5] overflow-hidden rounded-2xl border border-border shadow-sm sm:aspect-[16/9]">
+    <div class="static-sky">
+      <template id="tablet-sky">
+      <img
+        src="/images/hero-day.webp" width="1080" height="720" fetchpriority="high"
+        alt="剪紙風格的台北城市插畫，彩虹跨過台北101"
+        class="absolute inset-0 h-full w-full object-cover object-left dark:hidden"
+      />
+      <img
+        src="/images/hero-night.webp" width="1086" height="724" fetchpriority="high"
+        alt="剪紙風格的台北城市夜景插畫，滿月高掛台北101上方"
+        class="absolute inset-0 hidden h-full w-full object-cover object-left dark:block"
+      />
 
-    {/*
-      三朵雲手動排位置（top/left 百分比），各自用 --cloud-from-x／--cloud-from-y
-      指定從哪個方向飄進來、--cloud-delay 讓三朵不要同時飄入。
-      這些位置是配合英雄圖裡插畫的山巒／天空手動調出來的，換了別張圖
-      大概率要重新調整。
-    */}
-    <Cloud
-      class="absolute top-[6%] left-[46%] w-16 sm:w-24"
-      style="--cloud-from-x:-28px; --cloud-from-y:-14px; --cloud-delay:80ms;"
-    />
-    <Cloud
-      class="absolute top-[18%] left-[68%] w-20 sm:w-28"
-      style="--cloud-from-x:30px; --cloud-from-y:-10px; --cloud-delay:280ms;"
-    />
-    <Cloud
-      class="absolute top-[8%] right-[4%] w-24 sm:w-32"
-      style="--cloud-from-x:40px; --cloud-from-y:-14px; --cloud-delay:460ms;"
-    />
+      {/*
+        三朵雲手動排位置（top/left 百分比），各自用 --cloud-from-x／--cloud-from-y
+        指定從哪個方向飄進來、--cloud-delay 讓三朵不要同時飄入。
+        這些位置是配合英雄圖裡插畫的山巒／天空手動調出來的，換了別張圖
+        大概率要重新調整。
+      */}
+      <Cloud
+        class="absolute top-[6%] left-[46%] w-16 sm:w-24"
+        style="--cloud-from-x:-28px; --cloud-from-y:-14px; --cloud-delay:80ms;"
+      />
+      <Cloud
+        class="absolute top-[18%] left-[68%] w-20 sm:w-28"
+        style="--cloud-from-x:30px; --cloud-from-y:-10px; --cloud-delay:280ms;"
+      />
+      <Cloud
+        class="absolute top-[8%] right-[4%] w-24 sm:w-32"
+        style="--cloud-from-x:40px; --cloud-from-y:-14px; --cloud-delay:460ms;"
+      />
+
+      </template>
+    </div>
+    <div class="moving-sky"><HeroSky /></div>
 
     {/*
       定位／尺寸是拿實際插畫的留白區域量出來的，不是隨便給的數字：
@@ -352,3 +353,28 @@ const steps = [
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .moving-sky { display: contents; }
+  .hero[data-intro="done"] .slide-in-left { animation: none; }
+  .hero[data-intro="waiting"] .slide-in-left { visibility: hidden; }
+  .hero[data-intro="playing"] .slide-in-left {
+    animation: reveal-copy .5s ease-out 2.5s both;
+  }
+  @keyframes reveal-copy {
+    from { visibility: hidden; opacity: 0; transform: translateY(10px); }
+    to { visibility: visible; opacity: 1; transform: translateY(0); }
+  }
+  @media (width < 40rem) {
+    .hero { aspect-ratio: auto; display: grid; grid-template-rows: minmax(calc((100vw - 50px) * 1.1), 1fr) auto; min-height: calc((100vw - 50px) * 16 / 9); }
+    .slide-in-left {
+      position: relative; grid-row: 2; width: 100%; height: auto;
+      border: none; border-radius: 0; background: var(--card);
+      animation: none;
+    }
+  }
+  @media (width < 40rem), (min-width: 1024px) {
+    .static-sky { visibility: hidden; }
+
+  }
+</style>

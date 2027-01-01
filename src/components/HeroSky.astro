@@ -1,0 +1,163 @@
+---
+const scenes = [
+  { theme: 'day', width: 1080, height: 720, clouds: [[212,82],[306,93],[202,66],[284,104]], plane: [133,46] },
+  { theme: 'night', width: 1086, height: 724, clouds: [[226,68],[305,99],[256,53],[192,61],[210,81],[242,69]], plane: [124,44] },
+];
+---
+<div id="hero-stage"></div>
+{scenes.map(({theme, width, height, clouds, plane}) => (
+  ['mobile', 'desktop'].map(mode => (
+    <template id={`${mode}-${theme}`}>
+      <div class:list={['sky', theme, mode]}>
+        <img class="landscape" fetchpriority="high" loading="eager"
+          width={mode === 'mobile' ? 941 : width} height={mode === 'mobile' ? 1672 : height}
+          src={`/images/hero-${theme}-${mode === 'mobile' ? 'mobile' : 'base'}.webp`}
+          alt={theme === 'day' ? '剪紙風格的台北城市插畫，彩虹跨過台北101' : '剪紙風格的台北城市夜景插畫，滿月高掛台北101上方'} />
+        {mode === 'mobile' ? (
+          <>
+            {[0,1,3].map(i => <img class={`cloud c${i}`} width={width} height={height} src={`/images/hero-${theme}-${i}.webp`} alt="" />)}
+            <img class="plane" width={width} height={height} src={`/images/hero-${theme}-${clouds.length}.webp`} alt="" />
+          </>
+        ) : (
+          <>
+            {theme === 'night' && <img class="moon" width="87" height="88" src="/images/hero-sky-night-7.webp" alt="" />}
+            {clouds.map(([w,h],i) => (
+              <img class="cloud" width={w} height={h} src={`/images/hero-cloud-${theme}-${i}.webp`} alt=""
+                style={`width:${w/13}%; left:${[4,34,68,80,12,52][i]}%; top:${[3,1,14,4,16,19][i]}%`} />
+            ))}
+            <img class="plane" width={plane[0]} height={plane[1]} src={`/images/hero-sky-${theme}-${clouds.length}.webp`} alt="" />
+          </>
+        )}
+      </div>
+    </template>
+  ))
+))}
+<noscript>
+  <picture>
+    <source media="(width < 40rem)" srcset="/images/hero-day-mobile.webp"/>
+    <img class="fallback" src="/images/hero-day.webp" width="1080" height="720" alt="台北城市剪紙插畫"/>
+  </picture>
+</noscript>
+
+<script is:inline>
+  (() => {
+    const stage = document.getElementById('hero-stage');
+    const tablet = document.getElementById('tablet-sky');
+    const phone = matchMedia('(width < 40rem)');
+    const desktop = matchMedia('(min-width: 1024px)');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const random = (min, max) => min + Math.random() * (max - min);
+
+    // 上緣為畫面原點。最高的山稜約在 36% 高，機身連同陰影不超過 9%。
+    function pass(item, first) {
+      const plane = item.classList.contains('plane');
+      const duration = plane ? random(9500, 12500) : random(49000, 84000);
+      const delay = first ? 0 : plane ? random(1500, 4800) : random(500, 3500);
+      const top = plane ? random(15, 25) : random(1, 15);
+      const start = first && !plane ? parseFloat(item.style.left) + random(-3, 3) : 103;
+      item.style.left = '0';
+      item.style.top = top + '%';
+      const motion = item.animate([
+        { transform: `translateX(${start}cqw)` },
+        { transform: 'translateX(calc(-100% - 3cqw))' },
+      ], { duration: duration * (start + 20) / 123, delay, fill: 'both' });
+      motion.onfinish = () => {
+        if (item.isConnected && !reduced.matches) pass(item, false);
+      };
+    }
+
+    const hero = stage.closest('.hero');
+    let firstRender = true;
+    let timeout;
+
+    // 只在首次進入手機版時等圖。換尺寸、主題或動態偏好都直接保留最終狀態。
+    function finishIntro() {
+      clearTimeout(timeout);
+      hero.dataset.intro = 'done';
+      stage.firstElementChild?.classList.remove('loading', 'playing');
+    }
+
+    function startIntro(scene) {
+      hero.dataset.intro = 'waiting';
+      scene.classList.add('loading');
+      timeout = setTimeout(finishIntro, 800);
+      Promise.all([...scene.querySelectorAll('img')].map(img => img.decode())).then(() => {
+        if (!scene.isConnected || hero.dataset.intro !== 'waiting') return;
+        clearTimeout(timeout);
+        scene.classList.replace('loading', 'playing');
+        hero.dataset.intro = 'playing';
+        timeout = setTimeout(finishIntro, 3100);
+      }).catch(() => {
+        if (scene.isConnected) finishIntro();
+      });
+    }
+
+    // template 不觸發預載，僅掛載目前尺寸和主題的素材。
+    function render() {
+      const mode = phone.matches ? 'mobile' : desktop.matches ? 'desktop' : 'tablet';
+      const theme = document.documentElement.classList.contains('dark') ? 'night' : 'day';
+      const intro = firstRender && mode === 'mobile' && !reduced.matches;
+      if (!firstRender) finishIntro();
+      firstRender = false;
+      stage.querySelectorAll('img').forEach(img => img.getAnimations().forEach(a => a.cancel()));
+      stage.replaceChildren();
+      if (mode === 'tablet') {
+        if (!tablet.parentElement.querySelector('img')) tablet.after(tablet.content.cloneNode(true));
+        return;
+      }
+      const source = document.getElementById(mode + '-' + theme);
+      stage.append(source.content.cloneNode(true));
+      if (intro) startIntro(stage.firstElementChild);
+      if (mode === 'desktop' && !reduced.matches) {
+        const scene = stage.firstElementChild;
+        scene.classList.add('loading');
+        Promise.allSettled([...scene.querySelectorAll('img')].map(img => img.decode())).then(() => {
+          if (!scene.isConnected) return;
+          scene.classList.remove('loading');
+          scene.querySelectorAll('.cloud,.plane').forEach(item => pass(item, true));
+        });
+      }
+    }
+    [phone, desktop, reduced].forEach(query => query.addEventListener('change', render));
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    render();
+  })();
+</script>
+
+<style>
+  .sky, img { position: absolute; inset: 0; width: 100%; }
+  .cloud, .plane { filter: drop-shadow(0 3px 3px rgb(32 24 16 / 28%)); }
+  .loading img:not(.landscape) { visibility: hidden; animation: none; }
+  .desktop { container-type: inline-size; }
+  .desktop .landscape { top: 50%; transform: translateY(-50%); }
+  .desktop .plane { width: 12%; left: 68%; top: 24%; }
+  .moon {
+    width: 8%; left: 79%; top: 4%;
+    filter: drop-shadow(0 0 14px #ffd99799);
+    transform-origin: 50% 500%;
+    animation: rise 3.8s ease-out both;
+  }
+  @keyframes rise {
+    from { transform: rotate(48deg); }
+    to { transform: rotate(0); }
+  }
+  .fallback { height: 100%; object-fit: cover; object-position: left; }
+  .mobile .landscape { height: 100%; }
+  .mobile .cloud {
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  }
+  .mobile.playing .cloud {
+    animation: enter 1s ease-out both;
+  }
+  .mobile .c0 { top: 16%; --start: -30%; }
+  .mobile.day .c0 { top: 15%; }
+  .mobile .c1 { top: 1%; --start: -65%; }
+  .mobile .c3 { top: 15%; --start: 40%; }
+  .mobile .plane { max-width: none; width: 155%; left: -66%; top: -15%; --start: 55%; }
+  .mobile.playing .plane { animation: enter 1.5s ease-out 1s both; }
+  .mobile.night .plane { top: -8%; }
+  @keyframes enter { from { transform: translateX(var(--start)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .sky img { animation: none !important; }
+  }
+</style>
