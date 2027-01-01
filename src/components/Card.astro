@@ -10,12 +10,13 @@ interface Props {
   title: string;
   description: string;
   date?: Date;
+  dateTimeZone?: string;
   tags?: string[];
   image?: string;
   imageSlot?: boolean;
 }
 
-const { href, title, description, date, tags = [], image, imageSlot = false } = Astro.props;
+const { href, title, description, date, dateTimeZone, tags = [], image, imageSlot = false } = Astro.props;
 ---
 
 {/* data-reveal：捲動到這張卡片才淡入，機制寫在 BaseLayout.astro 底部的
@@ -40,7 +41,7 @@ const { href, title, description, date, tags = [], image, imageSlot = false } = 
   </h2>
   {date && (
     <p class="mt-1 text-xs text-muted">
-      {date.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })}
+      {date.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', timeZone: dateTimeZone })}
     </p>
   )}
   <p class="mt-2 text-sm text-muted">{description}</p>

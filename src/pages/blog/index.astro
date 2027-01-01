@@ -11,13 +11,14 @@ const posts = (await getCollection('blog')).sort(
 <BaseLayout title="文章 — 昱感網頁美學">
   <p class="text-sm font-medium tracking-wide text-accent">文章</p>
   <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-foreground">全部文章</h1>
-  <div class="mt-10 flex flex-col gap-4">
+  <div class="mt-10 flex flex-col gap-4 [&_h2]:wrap-anywhere">
     {posts.map((post) => (
       <Card
         href={`/blog/${post.id}`}
         title={post.data.title}
         description={post.data.description}
         date={post.data.pubDate}
+        dateTimeZone="Asia/Taipei"
         tags={post.data.tags}
       />
     ))}
