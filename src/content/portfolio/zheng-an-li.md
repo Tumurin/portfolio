@@ -41,13 +41,13 @@ coverImage: /images/portfolio/zheng-an-li.webp
 
 議員在動態牆發布消息，選民可以留言、按讚。有問題也能直接和服務處線上聊天。
 
-<div class="mx-auto grid max-w-[672px] grid-cols-1 items-start gap-6 sm:grid-cols-2">
-<figure class="m-0 w-full text-center">
-  <img class="w-full" loading="lazy" src="/images/portfolio/anli-feed.webp" alt="動態貼文下方的按讚數與示範留言" />
+<div class="flex flex-col items-center justify-center gap-6 lg:flex-row lg:items-start">
+<figure class="m-0 w-full max-w-[560px] text-center lg:w-auto">
+  <img class="mx-auto w-full lg:h-[300px] lg:w-auto" loading="lazy" src="/images/portfolio/anli-feed.webp" alt="動態貼文下方的按讚數與示範留言" />
   <figcaption>示範資料：動態貼文可按讚與留言。</figcaption>
 </figure>
-<figure class="m-0 w-full text-center">
-  <img class="w-full" loading="lazy" src="/images/portfolio/anli-chat.webp" alt="線上聊天中的民眾提問與服務處回覆" />
+<figure class="m-0 w-full max-w-[560px] text-center lg:w-auto">
+  <img class="mx-auto w-full lg:h-[300px] lg:w-auto" loading="lazy" src="/images/portfolio/anli-chat.webp" alt="線上聊天中的民眾提問與服務處回覆" />
   <figcaption>示範資料：服務處在聊天視窗回覆民眾。</figcaption>
 </figure>
 </div>

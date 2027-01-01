@@ -14,14 +14,16 @@ coverImage: /images/portfolio/jci-boai.webp
 
 大事紀從 1978 年的創會大會開始，記下歷年締結的姊妹會、兄弟會，以及 2026 年獲得全國第 4 大分會。49 任會長依年份列出，從創會會長到現任會長都查得到。得獎紀錄和活動照片也各有專頁。
 
-<figure class="mx-auto w-full max-w-[720px] text-center">
-  <img loading="lazy" class="w-full" src="/images/portfolio/boai-history.webp" alt="博愛大事紀的歷年事件列表" />
+<div class="flex flex-col items-center justify-center gap-6 lg:flex-row lg:items-start">
+<figure class="m-0 w-full max-w-[420px] text-center lg:w-auto">
+  <img loading="lazy" class="mx-auto w-full lg:h-[650px] lg:w-auto" src="/images/portfolio/boai-history.webp" alt="博愛大事紀的歷年事件列表" />
   <figcaption>博愛大事紀按年份列出分會事件。</figcaption>
 </figure>
-<figure class="mx-auto w-full max-w-[976px] text-center">
-  <img class="w-full" loading="lazy" src="/images/portfolio/boai-leaders.webp" alt="歷任會長列表顯示年份、任次與姓名" />
-  <figcaption>歷任會長依任次與年份排列。</figcaption>
+<figure class="m-0 w-full max-w-[460px] text-center lg:w-auto">
+  <img class="mx-auto w-full lg:h-[650px] lg:w-auto" loading="lazy" src="/images/portfolio/boai-leaders.webp" alt="歷任會長列表顯示第 10 任至第 1 任的年份、任次與姓名" />
+  <figcaption>名單列出第 10 任至第 1 任會長的年份與姓名。</figcaption>
 </figure>
+</div>
 
 ## 清楚的入會介紹
 
