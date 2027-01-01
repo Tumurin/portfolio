@@ -25,6 +25,7 @@ const portfolio = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    order: z.number().int().positive().default(Number.MAX_SAFE_INTEGER),
     tags: z.array(z.string()).default([]),
     link: z.string().url().optional(),
     coverImage: z.string().optional(),

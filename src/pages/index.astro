@@ -1,16 +1,13 @@
 ---
 // 首頁＝接案落地頁，由上到下：英雄圖 → 服務對象跑馬燈 → 四項服務 →
-// 為什麼選我 → 五步驟流程 → 精選案例（動態抓作品集最新 3 篇）→ 結尾 CTA。
+// 為什麼選我 → 五步驟流程 → 精選案例（依作品集順序取前 3 篇）→ 結尾 CTA。
 // 版面骨架深度參考 pluszero.tw，細節記在筆記庫的架構文件裡。
-import { getCollection } from 'astro:content';
+import { getPortfolioCases } from '../lib/portfolio';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Cloud from '../components/Cloud.astro';
 import Card from '../components/Card.astro';
 
-// 精選案例不寫死要顯示哪幾篇，改成「作品集裡日期最新的 3 篇」——
-// 之後新增案例會自動輪替上首頁，不用回來改這支檔案。
-const allCases = await getCollection('portfolio');
-const cases = allCases.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const cases = (await getPortfolioCases()).slice(0, 3);
 
 const clientTypes = ['傳產升級', '獨立品牌', '手作工作室', '餐飲品牌', '文創商品', '社區形象', '個人品牌'];
 
